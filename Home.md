@@ -24,7 +24,8 @@ The _tags_ field is an hstore containing key value pairs.  Need to extract infor
 
 ### How many times is each key present?
 
-     SELECT key, count(*) from (select (each(tags)) .key from planet_osm_point) as stat group by key order by count desc, key;
+     SELECT key, count(*) from (select (each(tags)) .key 
+          from planet_osm_polygon) as stat group by key order by count desc, key;
 
 ### List all the values from a specific key
 
@@ -32,4 +33,4 @@ The _tags_ field is an hstore containing key value pairs.  Need to extract infor
 
      svals(slice(tags,ARRAY['cuisine']))
 
-     FROM planet_osm_point;
+     FROM planet_osm_polygon;
