@@ -3,24 +3,24 @@ The _tags_ field is an hstore containing key value pairs.  Need to extract infor
 
 ### What keys are in the hstore?
 
-`SELECT DISTINCT keys`
+SELECT DISTINCT keys
 
-`from (`
+from (
 
-	`SELECT skeys(tags) as keys`
+	select skeys(tags) as keys
 
-	`from planet_osm_polygon order by keys`
+	from planet_osm_polygon order by keys
 
-`) as dt`
+) as dt
 
 
 ### How many keys does each record have in the hstore?
 
-`SELECT tags,`
+SELECT tags,
 
-	`array_length(akeys(tags),1) as num_keys`
+	array_length(akeys(tags),1) as num_keys
 
-`from planet_osm_polygon order by num_keys`
+from planet_osm_polygon order by num_keys
 
 ### How many times is each key present?
 
@@ -28,9 +28,8 @@ SELECT key, count(*) from (select (each(tags)) .key from planet_osm_point) as st
 
 ### List all the values from a specific key
 
-`SELECT DISTINCT`
+SELECT DISTINCT
 
-`svals(slice(tags,ARRAY['cuisine']))`
+svals(slice(tags,ARRAY['cuisine']))
 
-`FROM planet_osm_point;`
-
+FROM planet_osm_point;
