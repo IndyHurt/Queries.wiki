@@ -1,0 +1,36 @@
+# Working with OSM's hstore of key/values
+The _tags_ field is an hstore containing key value pairs.  Need to extract information from this field?  Here are some queries:
+
+### What keys are in the hstore?
+
+`SELECT DISTINCT keys`
+
+`from (`
+
+	`SELECT skeys(tags) as keys`
+
+	`from planet_osm_polygon order by keys`
+
+`) as dt`
+
+
+### How many keys does each record have in the hstore?
+
+`SELECT tags,`
+
+	`array_length(akeys(tags),1) as num_keys`
+
+`from planet_osm_polygon order by num_keys`
+
+### How many times is each key present?
+
+SELECT key, count(*) from (select (each(tags)) .key from planet_osm_point) as stat group by key order by count desc, key;
+
+### List all the values from a specific key
+
+`SELECT DISTINCT`
+
+`svals(slice(tags,ARRAY['cuisine']))`
+
+`FROM planet_osm_point;`
+
