@@ -11,7 +11,7 @@ The _tags_ field is an hstore containing key value pairs.  Need to extract infor
 
 	     FROM planet_osm_polygon order by keys
 
-     ) as dt
+     ) as dt;
 
 
 ### How many keys does each record have in the hstore?
@@ -20,7 +20,7 @@ The _tags_ field is an hstore containing key value pairs.  Need to extract infor
 
 	     array_length(akeys(tags),1) as num_keys
 
-     FROM planet_osm_polygon order by num_keys
+     FROM planet_osm_polygon order by num_keys;
 
 ### How many times is each key present?
 
