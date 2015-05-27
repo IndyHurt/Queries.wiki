@@ -5,11 +5,11 @@ The _tags_ field is an hstore containing key value pairs.  Need to extract infor
 
      SELECT DISTINCT keys
 
-     from (
+     FROM (
 
 	     select skeys(tags) as keys
 
-	     from planet_osm_polygon order by keys
+	     FROM planet_osm_polygon order by keys
 
      ) as dt
 
@@ -20,12 +20,13 @@ The _tags_ field is an hstore containing key value pairs.  Need to extract infor
 
 	     array_length(akeys(tags),1) as num_keys
 
-     from planet_osm_polygon order by num_keys
+     FROM planet_osm_polygon order by num_keys
 
 ### How many times is each key present?
 
      SELECT key, count(*) from (select (each(tags)) .key 
-          from planet_osm_polygon) as stat group by key order by count desc, key;
+          
+          FROM planet_osm_polygon) as stat group by key order by count desc, key;
 
 ### List all the values from a specific key
 
