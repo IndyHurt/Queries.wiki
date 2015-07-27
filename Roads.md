@@ -8,4 +8,4 @@
 
 ## How much road length was edited in one month?
 
-     SELECT sum(ST_Length(way))/1000 AS km_roads_2014 FROM planet_osm_roads where osm_timestamp >= '2014-01-01' and osm_timestamp < '2014-1-31'; 
+     SELECT sum(ST_Length(way))/1000 AS km_roads_2014 FROM planet_osm_roads where osm_timestamp >= '2015-07-01' and osm_timestamp < '2015-7-31'; 
